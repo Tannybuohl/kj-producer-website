@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ALBUMS, KJ_INFO } from '../../data';
 import { Disc, ExternalLink, ChevronDown, ChevronUp, Sparkles, Flame } from 'lucide-react';
+import { StudioImage } from '../StudioImage';
+import { handleCardMouseMove, handleCardMouseLeave } from '../../utils/animations';
 
 export function Albums() {
   const [expandedAlbumId, setExpandedAlbumId] = useState<number | null>(1); // default expand first album
@@ -42,7 +44,11 @@ export function Albums() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           
           {/* Spotlight 1: Life Is A Gamble */}
-          <div className="bg-[#141414] border border-[#E8A317]/40 p-6 space-y-4">
+          <div 
+            onMouseMove={handleCardMouseMove}
+            onMouseLeave={handleCardMouseLeave}
+            className="bg-[#141414] border border-[#E8A317]/40 p-6 space-y-4 transition-all duration-200"
+          >
             <div className="flex items-center justify-between">
               <span className="px-2.5 py-1 bg-[#E8A317] text-black text-[10px] font-mono-tag font-bold">
                 TOP-STREAMED ALBUM (1,171 PLAYS)
@@ -57,7 +63,11 @@ export function Albums() {
           </div>
 
           {/* Spotlight 2: Bryaghanistan */}
-          <div className="bg-[#141414] border border-[#E8A317]/40 p-6 space-y-4">
+          <div 
+            onMouseMove={handleCardMouseMove}
+            onMouseLeave={handleCardMouseLeave}
+            className="bg-[#141414] border border-[#E8A317]/40 p-6 space-y-4 transition-all duration-200"
+          >
             <div className="flex items-center justify-between">
               <span className="px-2.5 py-1 bg-[#E8A317] text-black text-[10px] font-mono-tag font-bold">
                 FIRST DRILL MIXTAPE
@@ -79,15 +89,17 @@ export function Albums() {
         <div className="text-xs font-mono-tag text-[#E8A317]">[COMPLETE CATALOGUE (14 PROJECTS)]</div>
 
         <div className="space-y-4">
-          {ALBUMS.map((album) => {
+          {ALBUMS.map((album, albumIdx) => {
             const isExpanded = expandedAlbumId === album.id;
             const albumBandLabUrl = `https://www.bandlab.com/kjonthebeat_ceo/albums/${album.albumId}`;
 
             return (
               <div 
                 key={album.id}
-                className={`bg-[#141414] border transition-colors ${
-                  isExpanded ? 'border-[#E8A317]' : 'border-[#222] hover:border-zinc-700'
+                onMouseMove={handleCardMouseMove}
+                onMouseLeave={handleCardMouseLeave}
+                className={`bg-[#141414] border transition-all duration-200 ${
+                  isExpanded ? 'border-[#E8A317]' : 'border-[#222]'
                 }`}
               >
                 {/* Album Header Bar */}
@@ -97,16 +109,13 @@ export function Albums() {
                 >
                   <div className="flex items-center gap-4">
                     <div className="w-16 h-16 bg-[#0A0A0A] border border-[#333] shrink-0 overflow-hidden">
-                      <img 
+                      <StudioImage 
                         src={album.coverUrl} 
                         alt={album.title}
+                        fallbackText={album.title}
+                        priority={albumIdx < 3}
+                        kenBurns={true}
                         className="w-full h-full object-cover"
-                        onError={(e) => {
-                          const parent = (e.target as HTMLElement).parentElement;
-                          if (parent) {
-                            parent.innerHTML = `<div class="w-full h-full flex items-center justify-center bg-[#1A1A1A] text-[#E8A317] text-xs font-bold p-1 text-center"><span>${album.title}</span></div>`;
-                          }
-                        }}
                       />
                     </div>
                     <div>
@@ -168,16 +177,12 @@ export function Albums() {
                                 {isSpecialTile || hasNoCover ? (
                                   <div className="text-[9px] font-mono-tag text-[#E8A317] text-center p-0.5">TILE</div>
                                 ) : (
-                                  <img 
-                                    src={track.coverUrl} 
+                                  <StudioImage 
+                                    src={track.coverUrl!} 
                                     alt={track.title}
+                                    fallbackText="KJ"
+                                    priority={false}
                                     className="w-full h-full object-cover"
-                                    onError={(e) => {
-                                      const parent = (e.target as HTMLElement).parentElement;
-                                      if (parent) {
-                                        parent.innerHTML = `<div class="w-full h-full flex items-center justify-center bg-[#1A1A1A] text-[#E8A317] text-[10px]">KJ</div>`;
-                                      }
-                                    }}
                                   />
                                 )}
                               </div>

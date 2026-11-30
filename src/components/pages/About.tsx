@@ -1,6 +1,8 @@
 import React from 'react';
 import { KJ_INFO } from '../../data';
 import { ShieldCheck, ArrowRight, Music, Disc, Mic2, Award } from 'lucide-react';
+import { StudioImage } from '../StudioImage';
+import { handleCardMouseMove, handleCardMouseLeave, handleMagneticMouseMove, handleMagneticMouseLeave, handleMagneticMouseEnter } from '../../utils/animations';
 
 interface AboutProps {
   onNavigate: (path: string) => void;
@@ -12,17 +14,20 @@ export function About({ onNavigate }: AboutProps) {
       
       {/* 1. IDENTITY DOSSIER */}
       <section className="pt-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#141414] border border-[#222] p-6 sm:p-8">
+        <div 
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#141414] border border-[#222] p-6 sm:p-8 transition-all duration-200"
+        >
           <div className="lg:col-span-4 flex justify-center">
             <div className="relative w-48 h-48 sm:w-60 sm:h-60 bg-[#0A0A0A] border border-[#E8A317]/50 overflow-hidden">
-              <img 
+              <StudioImage 
                 src={KJ_INFO.avatarUrl} 
                 alt="Kezvin Johnson"
+                fallbackText="KEZVIN JOHNSON"
+                priority={true}
+                kenBurns={true}
                 className="w-full h-full object-cover grayscale contrast-125"
-                onError={(e) => {
-                  const target = e.target as HTMLElement;
-                  target.style.display = 'none';
-                }}
               />
             </div>
           </div>
@@ -128,7 +133,7 @@ export function About({ onNavigate }: AboutProps) {
         </div>
       </section>
 
-      {/* 6. MUSICAL INFLUENCES WALL */}
+      {/* 6. MUSICAL INFLUENCES WALL WITH TILT */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="bg-[#141414] border border-[#222] p-6 sm:p-8 space-y-6">
           <div className="text-xs font-mono-tag text-[#E8A317]">[INSPIRATION VAULT]</div>
@@ -136,7 +141,12 @@ export function About({ onNavigate }: AboutProps) {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
             {KJ_INFO.influences.map((inf, i) => (
-              <div key={i} className="bg-[#0A0A0A] border border-[#333] p-4 text-center">
+              <div 
+                key={i} 
+                onMouseMove={handleCardMouseMove}
+                onMouseLeave={handleCardMouseLeave}
+                className="bg-[#0A0A0A] border border-[#333] p-4 text-center transition-all duration-200"
+              >
                 <div className="text-[10px] font-mono-tag text-zinc-500 mb-1">INFLUENCE 0{i+1}</div>
                 <div className="font-['Space_Grotesk'] font-bold text-white text-sm sm:text-base">{inf}</div>
               </div>
@@ -154,7 +164,10 @@ export function About({ onNavigate }: AboutProps) {
           <div className="pt-2">
             <button
               onClick={() => onNavigate('#/connect')}
-              className="px-6 sm:px-8 py-3.5 bg-[#E8A317] hover:bg-[#d49213] text-black font-['Space_Grotesk'] font-bold tracking-wider text-sm transition-colors inline-flex items-center gap-2"
+              onMouseMove={handleMagneticMouseMove}
+              onMouseLeave={handleMagneticMouseLeave}
+              onMouseEnter={handleMagneticMouseEnter}
+              className="px-6 sm:px-8 py-3.5 bg-[#E8A317] hover:bg-[#d49213] text-black font-['Space_Grotesk'] font-bold tracking-wider text-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
             >
               <span>ACCESS CONNECT CHANNELS</span>
               <ArrowRight className="w-4 h-4" />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { KJ_INFO } from '../../data';
 import { ExternalLink, ShieldCheck, Send, MessageSquare, Radio, Disc } from 'lucide-react';
+import { handleCardMouseMove, handleCardMouseLeave, handleMagneticMouseMove, handleMagneticMouseLeave, handleMagneticMouseEnter } from '../../utils/animations';
 
 export function Connect() {
   const channels = [
@@ -98,7 +99,10 @@ export function Connect() {
                 href={KJ_INFO.socials.instagram} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 bg-[#E8A317] hover:bg-[#d49213] text-black font-['Space_Grotesk'] font-bold tracking-wider text-sm transition-colors flex items-center gap-2"
+                onMouseMove={handleMagneticMouseMove}
+                onMouseLeave={handleMagneticMouseLeave}
+                onMouseEnter={handleMagneticMouseEnter}
+                className="px-6 py-3.5 bg-[#E8A317] hover:bg-[#d49213] text-black font-['Space_Grotesk'] font-bold tracking-wider text-sm transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <span>TRANSMIT DM (INSTAGRAM)</span>
                 <Send className="w-4 h-4" />
@@ -108,7 +112,10 @@ export function Connect() {
                 href={KJ_INFO.socials.bandlab} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 bg-[#141414] hover:bg-[#1F1F1F] text-white border border-[#333] hover:border-[#E8A317] font-['Space_Grotesk'] font-bold tracking-wider text-sm transition-colors flex items-center gap-2"
+                onMouseMove={handleMagneticMouseMove}
+                onMouseLeave={handleMagneticMouseLeave}
+                onMouseEnter={handleMagneticMouseEnter}
+                className="px-6 py-3.5 bg-[#141414] hover:bg-[#1F1F1F] text-white border border-[#333] hover:border-[#E8A317] font-['Space_Grotesk'] font-bold tracking-wider text-sm transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <span>MESSAGE ON BANDLAB</span>
                 <ExternalLink className="w-4 h-4 text-[#E8A317]" />
@@ -118,7 +125,10 @@ export function Connect() {
                 href={KJ_INFO.socials.tiktok} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 bg-[#141414] hover:bg-[#1F1F1F] text-white border border-[#333] hover:border-[#E8A317] font-['Space_Grotesk'] font-bold tracking-wider text-sm transition-colors flex items-center gap-2"
+                onMouseMove={handleMagneticMouseMove}
+                onMouseLeave={handleMagneticMouseLeave}
+                onMouseEnter={handleMagneticMouseEnter}
+                className="px-6 py-3.5 bg-[#141414] hover:bg-[#1F1F1F] text-white border border-[#333] hover:border-[#E8A317] font-['Space_Grotesk'] font-bold tracking-wider text-sm transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <span>MESSAGE ON TIKTOK</span>
                 <ExternalLink className="w-4 h-4 text-[#E8A317]" />
@@ -128,13 +138,18 @@ export function Connect() {
         </div>
       </section>
 
-      {/* 3. OFFICIAL DIRECT CHANNELS (6 CARDS) */}
+      {/* 3. OFFICIAL DIRECT CHANNELS (6 CARDS WITH TILT) */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
         <div className="text-xs font-mono-tag text-[#E8A317]">[OFFICIAL CHANNELS DIRECTORY]</div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {channels.map((chan, i) => (
-            <div key={i} className="bg-[#141414] border border-[#222] hover:border-[#E8A317] transition-all p-6 flex flex-col justify-between space-y-4">
+            <div 
+              key={i} 
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+              className="bg-[#141414] border border-[#222] transition-all duration-200 p-6 flex flex-col justify-between space-y-4 hover:shadow-xl hover:shadow-[#E8A317]/10"
+            >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono-tag text-[#E8A317]">CHANNEL 0{i+1}</span>

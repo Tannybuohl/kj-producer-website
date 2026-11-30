@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TOP_SINGLES, STREAMING_ELSEWHERE, KJ_INFO } from '../../data';
 import { Search, Play, ExternalLink, Video, ShieldCheck, Flame, Sparkles } from 'lucide-react';
+import { StudioImage } from '../StudioImage';
 
 export function Music() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -112,7 +113,7 @@ export function Music() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#1E1E1E] text-sm">
-                {filteredSingles.map((track) => (
+                {filteredSingles.map((track, idx) => (
                   <tr key={track.id} className="hover:bg-[#1A1A1A] transition-colors group">
                     <td className="py-3 px-4 font-mono-tag text-zinc-500">
                       {track.id < 10 ? `0${track.id}` : track.id}
@@ -120,16 +121,12 @@ export function Music() {
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-[#0A0A0A] border border-[#333] shrink-0 overflow-hidden">
-                          <img 
+                          <StudioImage 
                             src={track.coverUrl} 
                             alt={track.title}
+                            fallbackText="KJ"
+                            priority={idx < 5}
                             className="w-full h-full object-cover"
-                            onError={(e) => {
-                              const parent = (e.target as HTMLElement).parentElement;
-                              if (parent) {
-                                parent.innerHTML = `<div class="w-full h-full flex items-center justify-center bg-[#1A1A1A] text-[#E8A317] text-xs font-bold">KJ</div>`;
-                              }
-                            }}
                           />
                         </div>
                         <div>
@@ -185,21 +182,17 @@ export function Music() {
 
           {/* Mobile Stacked Card View (<768px) */}
           <div className="md:hidden divide-y divide-[#222] p-4 space-y-4">
-            {filteredSingles.map((track) => (
+            {filteredSingles.map((track, idx) => (
               <div key={track.id} className="bg-[#0A0A0A] border border-[#222] p-4 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-[#141414] border border-[#333] shrink-0 overflow-hidden">
-                      <img 
+                      <StudioImage 
                         src={track.coverUrl} 
                         alt={track.title}
+                        fallbackText="KJ"
+                        priority={idx < 5}
                         className="w-full h-full object-cover"
-                        onError={(e) => {
-                          const parent = (e.target as HTMLElement).parentElement;
-                          if (parent) {
-                            parent.innerHTML = `<div class="w-full h-full flex items-center justify-center bg-[#1A1A1A] text-[#E8A317] text-xs font-bold">KJ</div>`;
-                          }
-                        }}
                       />
                     </div>
                     <div>
